@@ -698,7 +698,7 @@
     // Populate Vocab Table
     function renderVocabTable() {
       const tbody = document.getElementById("vocabTableBody");
-      tbody.innerHTML = vocabList.map(item => `
+      tbody.innerHTML = vocabList.map(item => 
         <tr>
           <td class="word-cell">
             ${item.word} <span style="font-size:0.75rem; color:#6b7280; font-weight:normal;">(${item.type})</span>
@@ -710,7 +710,7 @@
           <td>${item.meaning}</td>
           <td style="font-size: 0.83rem; color: #4b5563;">${item.synonym}</td>
         </tr>
-      `).join('');
+      ).join('');
     }
 
     // 2. Interactive Popup Handler
@@ -732,7 +732,7 @@
         document.getElementById("popIpa").innerText = ipa;
         document.getElementById("popMeaning").innerText = meaning;
         document.getElementById("popSynonym").querySelector("span").innerText = synonym;
-        document.getElementById("popQuote").innerText = `"${quote}"`;
+        document.getElementById("popQuote").innerText = "${quote}";
         currentSpeakingWord = word;
 
         const rect = this.getBoundingClientRect();
@@ -749,8 +749,8 @@
         }
         if (leftPos < 10) leftPos = 10;
 
-        popup.style.top = `${topPos}px`;
-        popup.style.left = `${leftPos}px`;
+        popup.style.top = ${topPos}px;
+        popup.style.left = ${leftPos}px;
       });
     });
 
@@ -914,23 +914,23 @@
 
     function renderQuestions() {
       const container = document.getElementById("questionsContainer");
-      container.innerHTML = questionsData.map(q => `
+      container.innerHTML = questionsData.map(q => 
         <div class="question-item" id="q-block-${q.id}">
           <div class="question-title">${q.question.replace(/\n/g, '<br>')}</div>
           <div class="question-options">
-            ${q.options.map(opt => `
+            ${q.options.map(opt => 
               <label class="option-label" id="label-${q.id}-${opt.key}">
                 <input type="radio" name="q${q.id}" value="${opt.key}">
                 <span><strong>${opt.key}.</strong> ${opt.text}</span>
               </label>
-            `).join('')}
+            ).join('')}
           </div>
           <div class="explanation-box" id="exp-${q.id}">
             <div class="exp-evidence">🎯 <strong>Dẫn chứng:</strong> ${q.evidence}</div>
             <div class="exp-text">💡 <strong>Giải thích chi tiết:</strong> ${q.explanation}</div>
           </div>
         </div>
-      `).join('');
+      ).join('');
     }
 
     // 4. Grading Function
@@ -939,15 +939,15 @@
       const total = questionsData.length;
 
       questionsData.forEach(q => {
-        const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
-        const expBox = document.getElementById(`exp-${q.id}`);
+        const selected = document.querySelector(input[name="q${q.id}"]:checked);
+        const expBox = document.getElementById(exp-${q.id});
         
         q.options.forEach(opt => {
-          const lbl = document.getElementById(`label-${q.id}-${opt.key}`);
+          const lbl = document.getElementById(label-${q.id}-${opt.key});
           lbl.classList.remove('is-correct', 'is-wrong');
         });
 
-        const correctLbl = document.getElementById(`label-${q.id}-${q.correct}`);
+        const correctLbl = document.getElementById(label-${q.id}-${q.correct});
         if (correctLbl) correctLbl.classList.add('is-correct');
 
         if (selected) {
@@ -955,7 +955,7 @@
           if (userAns === q.correct) {
             score++;
           } else {
-            const wrongLbl = document.getElementById(`label-${q.id}-${userAns}`);
+            const wrongLbl = document.getElementById(label-${q.id}-${userAns});
             if (wrongLbl) wrongLbl.classList.add('is-wrong');
           }
         }
@@ -964,7 +964,7 @@
       });
 
       const scoreDisplay = document.getElementById("scoreDisplay");
-      scoreDisplay.innerText = `${score} / ${total}`;
+      scoreDisplay.innerText = ${score} / ${total};
       scoreDisplay.style.color = score >= 8 ? "#4ade80" : score >= 5 ? "#fbbf24" : "#f87171";
     }
 
@@ -974,15 +974,15 @@
       
       questionsData.forEach(q => {
         q.options.forEach(opt => {
-          const lbl = document.getElementById(`label-${q.id}-${opt.key}`);
+          const lbl = document.getElementById(label-${q.id}-${opt.key});
           lbl.classList.remove('is-correct', 'is-wrong');
         });
-        const expBox = document.getElementById(`exp-${q.id}`);
+        const expBox = document.getElementById(exp-${q.id});
         expBox.style.display = "none";
       });
 
       const scoreDisplay = document.getElementById("scoreDisplay");
-      scoreDisplay.innerText = `0 / ${questionsData.length}`;
+      scoreDisplay.innerText = 0 / ${questionsData.length};
       scoreDisplay.style.color = "#fbbf24";
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
