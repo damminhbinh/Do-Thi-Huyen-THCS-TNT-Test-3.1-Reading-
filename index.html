@@ -1,1044 +1,997 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Round-the-World Yacht Race - Academic Reading Practice</title>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-main: #f4efe6;
-      --card-bg: #ffffff;
-      --card-alt: #faf8f5;
-      --border-color: #e4dcd0;
-      --text-main: #2d261e;
-      --text-muted: #6b5e51;
-      --accent-color: #c2410c;
-      --accent-hover: #9a3412;
-      --vintage-gold: #b45309;
-      --correct-bg: #dcfce7;
-      --correct-border: #22c55e;
-      --correct-text: #15803d;
-      --wrong-bg: #fee2e2;
-      --wrong-border: #ef4444;
-      --wrong-text: #b91c1c;
-      --explanation-bg: #eff6ff;
-      --explanation-border: #3b82f6;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-      padding-bottom: 50px;
-    }
-
-    /* Top Banner Header */
-    .top-header {
-      background-color: #2c221e;
-      color: #e6dfd5;
-      padding: 12px 20px;
-      font-size: 0.9rem;
-      border-bottom: 3px solid var(--vintage-gold);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .top-header .author-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-    }
-
-    .top-header .badge-tag {
-      background-color: var(--vintage-gold);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1400px;
-      margin: 25px auto;
-      padding: 0 20px;
-    }
-
-    /* 2 Column Layout */
-    .reading-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    @media (max-width: 1024px) {
-      .reading-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Reading Column (Left) */
-    .reading-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 36px 40px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .article-header {
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 20px;
-      margin-bottom: 25px;
-      text-align: center;
-    }
-
-    .article-tag {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      text-transform: uppercase;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--vintage-gold);
-      letter-spacing: 1.5px;
-      margin-bottom: 6px;
-    }
-
-    .article-title {
-      font-family: 'Cinzel', serif;
-      font-size: 2.1rem;
-      font-weight: 700;
-      color: #1e1b18;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .article-subtitle {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    .reading-content {
-      font-family: 'Lora', serif;
-      font-size: 1.08rem;
-      line-height: 1.85;
-      color: #24201d;
-    }
-
-    .paragraph-block {
-      margin-bottom: 22px;
-      text-align: justify;
-      position: relative;
-    }
-
-    .para-letter {
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      color: var(--vintage-gold);
-      margin-right: 6px;
-      font-size: 1.15rem;
-    }
-
-    /* Academic Vocabulary Mark */
-    .vocab-mark {
-      border-bottom: 1.5px dotted var(--accent-color);
-      color: var(--accent-color);
-      font-weight: 600;
-      cursor: pointer;
-      padding-bottom: 1px;
-      transition: background-color 0.2s, color 0.2s;
-      display: inline-block;
-    }
-
-    .vocab-mark:hover {
-      background-color: rgba(194, 65, 12, 0.08);
-      color: var(--accent-hover);
-    }
-
-    /* Vocabulary Popup */
-    .vocab-popup {
-      position: absolute;
-      background: #ffffff;
-      border: 1px solid #d97706;
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: var(--shadow-lg);
-      width: 320px;
-      z-index: 1000;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: #1f2937;
-      display: none;
-      animation: fadeIn 0.2s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .popup-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #f3f4f6;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-
-    .popup-word-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--accent-color);
-    }
-
-    .popup-type-tag {
-      background-color: #ffedd5;
-      color: #c2410c;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .popup-close {
-      background: none;
-      border: none;
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
-      color: #9ca3af;
-      padding: 0 4px;
-    }
-
-    .popup-close:hover {
-      color: #374151;
-    }
-
-    .popup-ipa {
-      color: #6b7280;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-      font-family: monospace;
-    }
-
-    .btn-audio {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: transform 0.1s;
-    }
-
-    .btn-audio:hover {
-      transform: scale(1.15);
-    }
-
-    .popup-meaning {
-      font-weight: 600;
-      color: #111827;
-      margin-bottom: 8px;
-    }
-
-    .popup-synonyms {
-      font-size: 0.82rem;
-      color: #4b5563;
-      margin-bottom: 8px;
-      background: #f9fafb;
-      padding: 4px 8px;
-      border-radius: 4px;
-    }
-
-    .popup-quote {
-      font-size: 0.82rem;
-      color: #6b7280;
-      font-style: italic;
-      border-left: 2px solid var(--accent-color);
-      padding-left: 8px;
-    }
-
-    /* Vocabulary Summary Table */
-    .vocab-table-wrapper {
-      margin-top: 40px;
-      border-top: 2px solid var(--border-color);
-      padding-top: 25px;
-    }
-
-    .vocab-table-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.3rem;
-      color: #2c221e;
-      margin-bottom: 16px;
-    }
-
-    .table-container {
-      overflow-x: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-    }
-
-    .vocab-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #ffffff;
-      font-size: 0.88rem;
-      text-align: left;
-    }
-
-    .vocab-table th {
-      background-color: #2c221e;
-      color: #f4efe6;
-      font-weight: 600;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .vocab-table td {
-      padding: 10px 14px;
-      border-bottom: 1px solid #f1ece4;
-      color: #374151;
-    }
-
-    .vocab-table tr:nth-child(even) {
-      background-color: #faf8f5;
-    }
-
-    .vocab-table tr:hover {
-      background-color: #f4eee4;
-    }
-
-    .vocab-table .word-cell {
-      font-weight: 700;
-      color: var(--accent-color);
-    }
-
-    /* Questions Column (Right) */
-    .quiz-column {
-      position: relative;
-    }
-
-    /* Sticky Score Header */
-    .score-sticky-bar {
-      position: sticky;
-      top: 15px;
-      z-index: 100;
-      background: #2c221e;
-      color: #fff;
-      padding: 14px 20px;
-      border-radius: 10px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      border: 1px solid #4a3b34;
-    }
-
-    .score-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .score-display {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: #fbbf24;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 2px 14px;
-      border-radius: 6px;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-
-    .quiz-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 24px 28px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .section-divider-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
-      color: var(--vintage-gold);
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 8px;
-      margin: 20px 0 16px 0;
-    }
-
-    /* Reference Box for Headings */
-    .headings-box {
-      background-color: #faf8f5;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 16px 20px;
-      margin-bottom: 24px;
-    }
-
-    .headings-box h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      color: var(--vintage-gold);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .headings-list {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-      font-size: 0.88rem;
-    }
-
-    .headings-list li {
-      color: #4b5563;
-      line-height: 1.4;
-    }
-
-    .headings-list strong {
-      color: #1f2937;
-      font-family: 'Cinzel', serif;
-    }
-
-    .question-item {
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px dashed var(--border-color);
-    }
-
-    .question-item:last-child {
-      border-bottom: none;
-      margin-bottom: 10px;
-    }
-
-    .question-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: #1f2937;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .select-heading {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      background: #fafaf9;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      color: #1f2937;
-      cursor: pointer;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    .select-heading:focus, .fill-input:focus {
-      border-color: var(--accent-color);
-      box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.15);
-    }
-
-    .fill-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #d1d5db;
-      background: #fafaf9;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      color: #1f2937;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    /* Feedback & Highlight Styling */
-    .is-correct {
-      background-color: var(--correct-bg) !important;
-      border-color: var(--correct-border) !important;
-      color: var(--correct-text) !important;
-      font-weight: 600;
-    }
-
-    .is-wrong {
-      background-color: var(--wrong-bg) !important;
-      border-color: var(--wrong-border) !important;
-      color: var(--wrong-text) !important;
-      font-weight: 600;
-    }
-
-    .explanation-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background-color: var(--explanation-bg);
-      border-left: 4px solid var(--explanation-border);
-      border-radius: 6px;
-      font-size: 0.88rem;
-      display: none;
-      animation: fadeIn 0.3s;
-    }
-
-    .exp-evidence {
-      color: #1e40af;
-      margin-bottom: 8px;
-      font-size: 0.85rem;
-    }
-
-    .exp-text {
-      color: #1e3a8a;
-      line-height: 1.5;
-    }
-
-    /* Actions Bar */
-    .actions-bar {
-      display: flex;
-      gap: 14px;
-      margin-top: 25px;
-    }
-
-    .btn {
-      flex: 1;
-      padding: 13px 20px;
-      font-size: 1rem;
-      font-weight: 700;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .btn-submit {
-      background-color: var(--accent-color);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(194, 65, 12, 0.3);
-    }
-
-    .btn-submit:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-reset {
-      background-color: #6b7280;
-      color: #fff;
-    }
-
-    .btn-reset:hover {
-      background-color: #4b5563;
-    }
-
-    /* Mobile Responsive tweaks */
-    @media (max-width: 640px) {
-      .reading-card {
-        padding: 22px 18px;
-      }
-      .quiz-card {
-        padding: 20px 16px;
-      }
-      .article-title {
-        font-size: 1.6rem;
-      }
-      .reading-content {
-        font-size: 1rem;
-      }
-      .score-sticky-bar {
-        padding: 10px 14px;
-      }
-      .score-title {
-        font-size: 0.9rem;
-      }
-      .score-display {
-        font-size: 1.1rem;
-      }
-      .vocab-popup {
-        width: 280px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herbs and Drugs - Academic Reading Practice</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f4efe6;
+      --card-bg: #ffffff;
+      --card-alt: #faf8f5;
+      --border-color: #e4dcd0;
+      --text-main: #2d261e;
+      --text-muted: #6b5e51;
+      --accent-color: #c2410c;
+      --accent-hover: #9a3412;
+      --vintage-gold: #b45309;
+      --correct-bg: #dcfce7;
+      --correct-border: #22c55e;
+      --correct-text: #15803d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #b91c1c;
+      --explanation-bg: #eff6ff;
+      --explanation-border: #3b82f6;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* Top Banner Header */
+    .top-header {
+      background-color: #2c221e;
+      color: #e6dfd5;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      border-bottom: 3px solid var(--vintage-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-header .author-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .top-header .badge-tag {
+      background-color: var(--vintage-gold);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 25px auto;
+      padding: 0 20px;
+    }
+
+    /* 2 Column Layout */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .reading-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reading Column (Left) */
+    .reading-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article-header {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .article-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--vintage-gold);
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .article-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #1e1b18;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .article-subtitle {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .reading-content {
+      font-family: 'Lora', serif;
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #24201d;
+    }
+
+    .paragraph-block {
+      margin-bottom: 22px;
+      text-align: justify;
+      position: relative;
+    }
+
+    .para-letter {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--vintage-gold);
+      margin-right: 6px;
+      font-size: 1.15rem;
+    }
+
+    /* Academic Vocabulary Mark */
+    .vocab-mark {
+      border-bottom: 1.5px dotted var(--accent-color);
+      color: var(--accent-color);
+      font-weight: 600;
+      cursor: pointer;
+      padding-bottom: 1px;
+      transition: background-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .vocab-mark:hover {
+      background-color: rgba(194, 65, 12, 0.08);
+      color: var(--accent-hover);
+    }
+
+    .marker-label {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: #7c2d12;
+      background: #ffedd5;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      margin: 0 4px;
+      border: 1px solid #fdba74;
+    }
+
+    /* Vocabulary Popup */
+    .vocab-popup {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid #d97706;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      width: 320px;
+      z-index: 1000;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #1f2937;
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f3f4f6;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .popup-word-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    .popup-type-tag {
+      background-color: #ffedd5;
+      color: #c2410c;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .popup-close {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #9ca3af;
+      padding: 0 4px;
+    }
+
+    .popup-close:hover {
+      color: #374151;
+    }
+
+    .popup-ipa {
+      color: #6b7280;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-family: monospace;
+    }
+
+    .btn-audio {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s;
+    }
+
+    .btn-audio:hover {
+      transform: scale(1.15);
+    }
+
+    .popup-meaning {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .popup-synonyms {
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+      background: #f9fafb;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .popup-quote {
+      font-size: 0.82rem;
+      color: #6b7280;
+      font-style: italic;
+      border-left: 2px solid var(--accent-color);
+      padding-left: 8px;
+    }
+
+    /* Vocabulary Summary Table */
+    .vocab-table-wrapper {
+      margin-top: 40px;
+      border-top: 2px solid var(--border-color);
+      padding-top: 25px;
+    }
+
+    .vocab-table-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: #2c221e;
+      margin-bottom: 16px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .vocab-table th {
+      background-color: #2c221e;
+      color: #f4efe6;
+      font-weight: 600;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .vocab-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1ece4;
+      color: #374151;
+    }
+
+    .vocab-table tr:nth-child(even) {
+      background-color: #faf8f5;
+    }
+
+    .vocab-table tr:hover {
+      background-color: #f4eee4;
+    }
+
+    .vocab-table .word-cell {
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    /* Questions Column (Right) */
+    .quiz-column {
+      position: relative;
+    }
+
+    /* Sticky Score Header */
+    .score-sticky-bar {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      background: #2c221e;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border: 1px solid #4a3b34;
+    }
+
+    .score-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-display {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fbbf24;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .quiz-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .question-item {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .question-item:last-child {
+      border-bottom: none;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #1f2937;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .question-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: #fafaf9;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.92rem;
+    }
+
+    .option-label:hover {
+      background: #f4f0eb;
+      border-color: #d1d5db;
+    }
+
+    .option-label input[type="radio"] {
+      margin-right: 12px;
+      margin-top: 3px;
+      accent-color: var(--accent-color);
+    }
+
+    /* Feedback & Highlight Styling */
+    .option-label.is-correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      font-weight: 600;
+    }
+
+    .option-label.is-wrong {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+      text-decoration: line-through;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background-color: var(--explanation-bg);
+      border-left: 4px solid var(--explanation-border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      display: none;
+      animation: fadeIn 0.3s;
+    }
+
+    .exp-evidence {
+      color: #1e40af;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .exp-text {
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    /* Actions Bar */
+    .actions-bar {
+      display: flex;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-submit {
+      background-color: var(--accent-color);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(194, 65, 12, 0.3);
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-reset {
+      background-color: #6b7280;
+      color: #fff;
+    }
+
+    .btn-reset:hover {
+      background-color: #4b5563;
+    }
+
+    /* Mobile Responsive tweaks */
+    @media (max-width: 640px) {
+      .reading-card {
+        padding: 22px 18px;
+      }
+      .quiz-card {
+        padding: 20px 16px;
+      }
+      .article-title {
+        font-size: 1.6rem;
+      }
+      .reading-content {
+        font-size: 1rem;
+      }
+      .score-sticky-bar {
+        padding: 10px 14px;
+      }
+      .score-title {
+        font-size: 0.9rem;
+      }
+      .score-display {
+        font-size: 1.1rem;
+      }
+      .vocab-popup {
+        width: 280px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Top Informational Banner -->
-  <header class="top-header">
-    <div class="author-badge">
-      <span class="badge-tag">Academic Reading</span>
-      <span>Đỗ Thị Huyền THCS Thân Nhân Trung 0982036952 - Academic Reading</span>
-    </div>
-    <div style="font-size: 0.8rem; opacity: 0.85;">Đề: ROUND-THE-WORLD YACHTING RACE</div>
-  </header>
+  <!-- Top Informational Banner -->
+  <header class="top-header">
+    <div class="author-badge">
+      <span class="badge-tag">Academic Reading</span>
+      <span>Đỗ Thị Huyền THCS Thân Nhân Trung 0982036952 - Academic Reading[cite: 1]</span>
+    </div>
+    <div style="font-size: 0.8rem; opacity: 0.85;">Đề: HERBS AND DRUGS[cite: 1]</div>
+  </header>
 
-  <!-- Main Container -->
-  <div class="container">
-    <main class="reading-layout">
+  <!-- Main Container -->
+  <div class="container">
+    <main class="reading-layout">
 
-      <!-- LEFT COLUMN: Reading Article & Vocabulary -->
-      <section class="reading-column">
-        <article class="reading-card">
-          <div class="article-header">
-            <div class="article-tag">Academic Reading • Matching Headings & Summary Completion</div>
-            <h1 class="article-title">ROUND-THE-WORLD YACHTING RACE</h1>
-            <p class="article-subtitle">The grueling realities, endurance, and teamwork in ocean yacht racing</p>
-          </div>
+      <!-- LEFT COLUMN: Reading Article & Vocabulary -->
+      <section class="reading-column">
+        <article class="reading-card">
+          <div class="article-header">
+            <div class="article-tag">Reading Comprehension • Medical & Science[cite: 1]</div>
+            <h1 class="article-title">HERBS AND DRUGS[cite: 1]</h1>
+            <p class="article-subtitle">Adapted from TOEFL by Patrick Yancey[cite: 1]</p>
+          </div>
 
-          <div class="reading-content" id="passageContent">
-            <!-- Paragraph 0 -->
-            <p class="paragraph-block">
-              <span class="para-letter">[0]</span>
-              Imagine for a moment, spending the night on board of a large <span class="vocab-mark" data-word="yacht" data-type="noun" data-ipa="/jɒt/" data-meaning="thuyền buồm, du thuyền thể thao" data-synonym="sailboat, vessel" data-quote="spending the night on board of a large yacht">yacht</span>, being roughly woken in the <span class="vocab-mark" data-word="pitch dark" data-type="noun" data-ipa="/ˌpɪtʃ ˈdɑːk/" data-meaning="tối đen như mực, tối om" data-synonym="pitch-black, darkness" data-quote="being roughly woken in the pitch dark">pitch dark</span> and ordered on <span class="vocab-mark" data-word="deck" data-type="noun" data-ipa="/dek/" data-meaning="boong tàu" data-synonym="shipboard, deck level" data-quote="ordered on deck">deck</span>. Every so often you will be totally <span class="vocab-mark" data-word="drench" data-type="verb" data-ipa="/drentʃ/" data-meaning="ướt sũng, ướt như chuột lột" data-synonym="soak, saturate, douse" data-quote="totally drenched, very suddenly, in salt water">drenched</span>, very suddenly, in salt water. You will be sharing the same <span class="vocab-mark" data-word="cramped" data-type="adj" data-ipa="/kræmpt/" data-meaning="chật chội, tù túng" data-synonym="confined, restricted, tight" data-quote="sharing the same cramped space with 14 other people">cramped</span> space with 14 other people for a whole year. Your stomach, when not affected by seasickness, will be hit by the competitive tension and nervousness that <span class="vocab-mark" data-word="afflict" data-type="verb" data-ipa="/əˈflɪkt/" data-meaning="làm khổ sở, hành hạ, tác động tiêu cực" data-synonym="trouble, plague, burden" data-quote="nervousness that afflicts all sportspeople">afflicts</span> all sportspeople. You will be obliged to concentrate without <span class="vocab-mark" data-word="cease" data-type="noun" data-ipa="/siːs/" data-meaning="ngừng nghỉ, dứt" data-synonym="stopping, pause, interruption" data-quote="obliged to concentrate without cease">cease</span>. The slightest loss of focus could cost someone their life.
-            </p>
+          <div class="reading-content" id="passageContent">
+            <!-- Paragraph 1 -->
+            <p class="paragraph-block">
+              <span class="para-letter">[1]</span>
+              <span class="vocab-mark" data-word="herb" data-type="noun" data-ipa="/hɜːb/" data-meaning="thảo dược, cỏ thuốc" data-synonym="medicinal plant, botanical" data-quote="Herbs are different kinds of plants and plant parts that can be used for medicinal purposes.">Herbs</span> are different kinds of plants and plant parts that can be used for <span class="vocab-mark" data-word="medicinal" data-type="adj" data-ipa="/məˈdɪsɪnl/" data-meaning="có đặc tính chữa bệnh" data-synonym="therapeutic, healing, curative" data-quote="can be used for medicinal purposes">medicinal</span> purposes[cite: 1]. This can be the leaves, stems, roots or seeds of the plant[cite: 1]. Herbs have been important traditional medicine for centuries in both the East and the West[cite: 1]. In Western medicine, they have been largely replaced by drugs[cite: 1]. Herbal treatments are, however, still an <span class="vocab-mark" data-word="integral" data-type="adj" data-ipa="/ˈɪntɪɡrəl/" data-meaning="thiết yếu, không thể thiếu, quan trọng" data-synonym="essential, vital, fundamental, important" data-quote="Herbal treatments are, however, still an integral part of Eastern medicine.">integral</span> part of Eastern medicine[cite: 1].
+            </p>
 
-            <!-- Paragraph 1 -->
-            <p class="paragraph-block">
-              <span class="para-letter">[1]</span>
-              For the eight crews taking part in the Round-the-world yachting race, this has been daily life since they left Britain eleven months ago. Now, after racing 50,000 across kilometers of ocean, they are soon due home. While most of us have worked, slept, taken a holiday, these crews have sailed and sailed, day after day, night after night, in weather conditions that would test any human. This is the reality of ocean yacht racing, which <span class="vocab-mark" data-word="bear little resemblance to" data-type="idiom" data-ipa="/beər ˈlɪtl rɪˈzembləns tuː/" data-meaning="hoàn toàn khác xa, chẳng hề giống với" data-synonym="differ greatly from, be unlike" data-quote="which bears little resemblance to the popular image of sailing">bears little resemblance to</span> the popular image of sailing – the quick sprint around a lake before returning ashore for a meal and a warm bath.
-            </p>
+            <!-- Paragraph 2 -->
+            <p class="paragraph-block">
+              <span class="para-letter">[2]</span>
+              The main difference between herbs and drugs is that, while herbs are simply parts of the plant, drugs are specific chemicals in a pure form[cite: 1]. Many modern drugs are <span class="vocab-mark" data-word="derive from" data-type="verb" data-ipa="/dɪˈraɪv frəm/" data-meaning="bắt nguồn từ, chiết xuất từ" data-synonym="originate from, extract from, stem from" data-quote="Many modern drugs are derived from chemicals found in plants.">derived from</span> chemicals found in plants[cite: 1]. One example is aspirin, which is made from a chemical extracted from the bark of the willow tree[cite: 1]. Other drugs are entirely <span class="vocab-mark" data-word="synthetic" data-type="adj" data-ipa="/sɪnˈθetɪk/" data-meaning="nhân tạo, tổng hợp hóa học" data-synonym="artificial, man-made, chemical" data-quote="Other drugs are entirely synthetic.">synthetic</span>[cite: 1]. Even those drugs that are derived from natural sources are heavily processed in order to <span class="vocab-mark" data-word="purify" data-type="verb" data-ipa="/ˈpjʊərɪfaɪ/" data-meaning="tinh chế, làm cho tinh khiết" data-synonym="cleanse, refine, filter" data-quote="heavily processed in order to purify and concentrate them">purify</span> and <span class="vocab-mark" data-word="concentrate" data-type="verb" data-ipa="/ˈkɒnsntreɪt/" data-meaning="cô đặc, làm đậm đặc" data-synonym="condense, intensify, strengthen" data-quote="heavily processed in order to purify and concentrate them">concentrate</span> them[cite: 1]. This allows drugs to be <span class="vocab-mark" data-word="administer" data-type="verb" data-ipa="/ədˈmɪnɪstər/" data-meaning="kê đơn, cho dùng liều lượng" data-synonym="dispense, give, apply, prescribe" data-quote="This allows drugs to be administered in very precise amounts.">administered</span> in very <span class="vocab-mark" data-word="precise" data-type="adj" data-ipa="/prɪˈsaɪs/" data-meaning="chính xác, tỉ mỉ" data-synonym="exact, accurate, specific" data-quote="administered in very precise amounts">precise</span> amounts[cite: 1]. Different kinds of degrees and illnesses often require <span class="vocab-mark" data-word="dosage" data-type="noun" data-ipa="/ˈdəʊsɪdʒ/" data-meaning="liều lượng sử dụng" data-synonym="dose, portion, measure" data-quote="often require dosages that differ only slightly">dosages</span> that differ only slightly[cite: 1]. A little too much or not enough of a certain drug can have negative effects on the patient[cite: 1]. These undesired negative effects are called "<span class="vocab-mark" data-word="side-effect" data-type="noun" data-ipa="/ˈsaɪd ɪfekt/" data-meaning="tác dụng phụ không mong muốn" data-synonym="adverse reaction, secondary effect" data-quote="These undesired negative effects are called 'side-effects'.">side-effects</span>”[cite: 1]. The possibility of dangerous and unexpected side-effects from drugs has led many people back to traditional medicine[cite: 1].
+            </p>
 
-            <!-- Paragraph 2 -->
-            <p class="paragraph-block">
-              <span class="para-letter">[2]</span>
-              Racing 20-metre yachts around the world is a story of <span class="vocab-mark" data-word="unrelenting" data-type="adj" data-ipa="/ˌʌnrɪˈlentɪŋ/" data-meaning="không ngừng nghỉ, liên tục, khốc liệt" data-synonym="ceaseless, relentless, persistent" data-quote="a story of unrelenting hard work">unrelenting</span> hard work, pushing yourself to the <span class="vocab-mark" data-word="limits of endurance" data-type="noun" data-ipa="/ˈlɪmɪts əv ɪnˈdjʊərəns/" data-meaning="giới hạn chịu đựng cực hạn" data-synonym="maximum stamina, tolerance limits" data-quote="pushing yourself to the limits of endurance">limits of endurance</span>. But it is also a story of the vastness and beauty of the sea, of seeing the sun rise and set on hundreds of <span class="vocab-mark" data-word="desolate" data-type="adj" data-ipa="/ˈdesələt/" data-meaning="hoang sơ, vắng lặng, cô quạnh" data-synonym="bleak, barren, deserted" data-quote="hundreds of desolate horizons">desolate</span> horizons, and of the <span class="vocab-mark" data-word="supreme" data-type="adj" data-ipa="/suːˈpriːm/" data-meaning="tối cao, tột bậc, tuyệt đỉnh" data-synonym="utmost, ultimate, greatest" data-quote="the supreme satisfaction of arriving somewhere">supreme</span> satisfaction of arriving somewhere knowing that <span class="vocab-mark" data-word="wind alone" data-type="phrase" data-ipa="/wɪnd əˈləʊn/" data-meaning="chỉ riêng sức gió" data-synonym="pure wind power" data-quote="knowing that wind alone has taken you there">wind alone</span> has taken you there.
-            </p>
+            <!-- Paragraph 3 -->
+            <p class="paragraph-block">
+              <span class="para-letter">[3]</span>
+              There are, however, disadvantages to herbal treatments[cite: 1]. Few herbal treatments have been scientifically studied[cite: 1]. While the <span class="vocab-mark" data-word="active chemical" data-type="noun" data-ipa="/ˈæktɪv ˈkemɪkl/" data-meaning="hoạt chất hóa học có tác dụng dược lý" data-synonym="active ingredient, active compound" data-quote="While the active chemicals in the herb may be known">active chemicals</span> in the herb may be known, it may not be clear what they really do, or if they are really effective at all[cite: 1]. Because the active chemicals are not used alone, it is very difficult to determine the <span class="vocab-mark" data-word="proper" data-type="adj" data-ipa="/ˈprɒpər/" data-meaning="thích hợp, đúng chuẩn, phù hợp" data-synonym="appropriate, suitable, correct" data-quote="very difficult to determine the proper amount of treatment">proper</span> amount of treatment, since the levels of the chemical in herbs are not constant throughout the plant[cite: 1]. Therefore, the risk of under - and <span class="vocab-mark" data-word="overdose" data-type="noun" data-ipa="/ˈəʊvədəʊs/" data-meaning="dùng quá liều quy định" data-synonym="excessive dose, toxic dose" data-quote="the risk of under - and overdose is higher than with drugs">overdose</span> is higher than with drugs[cite: 1]. A more serious problem is that certain herbal treatments may have no real medicinal effects, thus giving the patient a <span class="vocab-mark" data-word="false sense of security" data-type="idiom" data-ipa="/fɔːls sens əv sɪˈkjʊərəti/" data-meaning="cảm giác an tâm giả tạo/sai lầm" data-synonym="illusion of safety, unjustified confidence" data-quote="giving the patient a false sense of security">false sense of security</span>[cite: 1]. <strong>This</strong> is particularly harmful when the patient refuses treatment with modern drugs that could be effective[cite: 1].
+            </p>
 
-            <!-- Paragraph 3 -->
-            <p class="paragraph-block">
-              <span class="para-letter">[3]</span>
-              Unlike the captains, who are professional sailors, the crews all consist of <span class="vocab-mark" data-word="amateur volunteer" data-type="noun" data-ipa="/ˈæmətər ˌvɒlənˈtɪər/" data-meaning="tình nguyện viên nghiệp dư / không chuyên" data-synonym="non-professional volunteer" data-quote="the crews all consist of amateur volunteers">amateur volunteers</span> who have actually paid for the <span class="vocab-mark" data-word="privilege" data-type="noun" data-ipa="/ˈprɪvəlɪdʒ/" data-meaning="đặc quyền, vinh dự" data-synonym="special right, honour" data-quote="paid for the privilege of taking a year off">privilege</span> of taking a year off from their work and enduring these difficult conditions. On board London Light the ages range from 21 to 65. For the youngest member, Susan Porter, the trip is about the excitement of both the racing and the elements. “Being able to <span class="vocab-mark" data-word="pitch yourself against" data-type="idiom" data-ipa="/pɪtʃ jɔːˈself əˈɡenst/" data-meaning="dấn thân đọ sức / đối mặt trực diện với" data-synonym="compete with, challenge, confront" data-quote="pitch yourselves as a team against a storm">pitch yourselves as a team against</span> a storm gives you a huge sense of achievement,” she says.
-            </p>
+            <!-- Paragraph 4 -->
+            <p class="paragraph-block">
+              <span class="para-letter">[4]</span>
+              There are even certain herbs that can cause side-effects, just like a drug[cite: 1]. <span class="marker-label">[I]</span> One of these is ma-Huang, also called ephedra, which is taken to increase energy[cite: 1]. <span class="marker-label">[II]</span> It has been known to cause damage to the heart and nervous system[cite: 1]. Garlic and ginger are common elements in food that are also taken as herbal treatments, but they can be dangerous for people with <span class="vocab-mark" data-word="diabetes" data-type="noun" data-ipa="/ˌdaɪəˈbiːtiːz/" data-meaning="bệnh tiểu đường" data-synonym="metabolic disease" data-quote="dangerous for people with diabetes">diabetes</span>[cite: 1]. <span class="marker-label">[III]</span> In general, herbs are most dangerous when they are taken along with common drugs[cite: 1]. This may happen in two ways: a patient decides to supplement his or her regular treatment with herbs, or a <span class="vocab-mark" data-word="dishonest manufacturer" data-type="noun" data-ipa="/dɪsˈɒnɪst ˌmænjuˈfæktʃərər/" data-meaning="nhà sản xuất gian dối, không trung thực" data-synonym="fraudulent producer, unscrupulous maker" data-quote="a dishonest manufacturer adds modern drugs to an herbal treatment">dishonest manufacturer</span> adds modern drugs to an herbal treatment[cite: 1]. <span class="marker-label">[IV]</span> In both cases, the results can be very serious[cite: 1].
+            </p>
+          </div>
 
-            <!-- Paragraph 4 -->
-            <p class="paragraph-block">
-              <span class="para-letter">[4]</span>
-              Jerry Wallace, a marketing director, found sailing a <span class="vocab-mark" data-word="refreshing" data-type="adj" data-ipa="/rɪˈfreʃɪŋ/" data-meaning="mới mẻ, sảng khoái" data-synonym="welcome, invigorating, pleasant" data-quote="found sailing a refreshing change">refreshing</span> change from the selfish individualism of business. Although he was prepared for the discomfort, the mental stress of long distance racing was not what he had <span class="vocab-mark" data-word="anticipate" data-type="verb" data-ipa="/ænˈtɪsɪpeɪt/" data-meaning="lường trước, dự tính trước" data-synonym="foresee, expect, predict" data-quote="was not what he had anticipated">anticipated</span>. “A Grand Prix driver has a few hours of focus, a footballer 90 minutes, but we have been racing for 11 months. This is something I didn’t really <span class="vocab-mark" data-word="appreciate" data-type="verb" data-ipa="/əˈpriːʃieɪt/" data-meaning="thấu hiểu đầy đủ, đánh giá đúng tầm quan trọng" data-synonym="fully realize, understand, value" data-quote="This is something I didn't really appreciate before I start">appreciate</span> before I start.”
-            </p>
+          <!-- Vocabulary Table -->
+          <div class="vocab-table-wrapper">
+            <h3 class="vocab-table-title">📖 Academic Vocabulary & Collocations[cite: 1]</h3>
+            <div class="table-container">
+              <table class="vocab-table">
+                <thead>
+                  <tr>
+                    <th>📖 Word / Phrase</th>
+                    <th>🔊 IPA</th>
+                    <th>🇻🇳 Meaning</th>
+                    <th>🔁 Synonym(s)</th>
+                  </tr>
+                </thead>
+                <tbody id="vocabTableBody">
+                  <!-- Rendered via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
 
-            <!-- Paragraph 5 -->
-            <p class="paragraph-block">
-              <span class="para-letter">[5]</span>
-              <span class="vocab-mark" data-word="inevitably" data-type="adv" data-ipa="/ɪnˈevɪtəbli/" data-meaning="tất yếu, không thể tránh khỏi" data-synonym="unavoidably, necessarily" data-quote="Inevitably, there are tensions.">Inevitably</span>, there are <span class="vocab-mark" data-word="tension" data-type="noun" data-ipa="/ˈtenʃn/" data-meaning="sự căng thẳng, bất hòa" data-synonym="strain, friction, conflict" data-quote="there are tensions">tensions</span>. The kind of people who choose to take part in races like this tend to be motivated and <span class="vocab-mark" data-word="strong-willed" data-type="adj" data-ipa="/ˌstrɒŋ ˈwɪld/" data-meaning="ý chí mạnh mẽ, quyết đoán" data-synonym="determined, resolute, stubborn" data-quote="tend to be motivated and strong-willed">strong-willed</span>. On a <span class="vocab-mark" data-word="trivial" data-type="adj" data-ipa="/ˈtrɪviəl/" data-meaning="vụn vặt, tầm thường" data-synonym="minor, petty, insignificant" data-quote="On a trivial level, there are the usual arguments">trivial</span> level, there are the usual arguments about things like cleaning, tidying, personal hygiene, even the way people snore. <span class="vocab-mark" data-word="row" data-type="noun" data-ipa="/raʊ/" data-meaning="cuộc cãi vã om sòm" data-synonym="quarrel, squabble, dispute" data-quote="Row on a boat must be addressed immediately.">Row</span> on a boat must be addressed immediately. Left to develop, they get much worse. On London Light they have done this by having a meeting where problems can be discussed and resolved by <span class="vocab-mark" data-word="majority vote" data-type="noun" data-ipa="/məˈdʒɒrəti vàʊt/" data-meaning="biểu quyết theo đa số" data-synonym="democratic decision" data-quote="discussed and resolved by majority vote">majority vote</span>. Cooperation is the key, and everyone can have their say. The London is one of the few boats that has never lost any crew early because of a <span class="vocab-mark" data-word="personality clash" data-type="noun" data-ipa="/ˌpɜːsəˈnæləti klæʃ/" data-meaning="sự xung đột / bất hòa về tính cách" data-synonym="character friction, interpersonal conflict" data-quote="lost any crew early because of a personality clash">personality clash</span>.
-            </p>
-          </div>
+      <!-- RIGHT COLUMN: Interactive Quiz & Sticky Header -->
+      <section class="quiz-column">
+        <!-- Sticky Score Display -->
+        <div class="score-sticky-bar">
+          <div class="score-title">
+            <span>📊</span> READING SCORE:
+          </div>
+          <div class="score-display" id="scoreDisplay">0 / 10</div>
+        </div>
 
-          <!-- Vocabulary Table -->
-          <div class="vocab-table-wrapper">
-            <h3 class="vocab-table-title">📖 Academic Vocabulary & Collocations</h3>
-            <div class="table-container">
-              <table class="vocab-table">
-                <thead>
-                  <tr>
-                    <th>📖 Word / Phrase</th>
-                    <th>🔊 IPA</th>
-                    <th>🇻🇳 Meaning</th>
-                    <th>🔁 Synonym(s)</th>
-                  </tr>
-                </thead>
-                <tbody id="vocabTableBody">
-                  <!-- Rendered via JavaScript -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </article>
-      </section>
+        <div class="quiz-card">
+          <form id="quizForm">
+            <div id="questionsContainer"></div>
+            <div class="actions-bar">
+              <button type="button" class="btn btn-submit" onclick="gradeQuiz()">✅ Chấm điểm</button>
+              <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 Làm lại</button>
+            </div>
+          </form>
+        </div>
+      </section>
 
-      <!-- RIGHT COLUMN: Interactive Quiz & Sticky Header -->
-      <section class="quiz-column">
-        <!-- Sticky Score Display -->
-        <div class="score-sticky-bar">
-          <div class="score-title">
-            <span>📊</span> READING SCORE:
-          </div>
-          <div class="score-display" id="scoreDisplay">0 / 10</div>
-        </div>
+    </main>
+  </div>
 
-        <div class="quiz-card">
-          <!-- List of Headings Reference Box -->
-          <div class="headings-box">
-            <h3>List of Headings</h3>
-            <ul class="headings-list">
-              <li><strong>A.</strong> The consequences of poor performance</li>
-              <li><strong>B.</strong> An unexpectedly demanding way of life</li>
-              <li><strong>C.</strong> A solution that seems to work</li>
-              <li><strong>D.</strong> The terrible consequences of making a mistake (Example - Para 0)</li>
-              <li><strong>E.</strong> Benefiting from the power of nature</li>
-              <li><strong>F.</strong> Cooperating to overcome the power of nature</li>
-              <li><strong>G.</strong> It’s not what people think</li>
-              <li><strong>H.</strong> No way out if you don’t like it</li>
-            </ul>
-          </div>
+  <!-- Shared Vocabulary Popup Element -->
+  <div id="vocabPopup" class="vocab-popup">
+    <div class="popup-header">
+      <div>
+        <span class="popup-word-title" id="popWord">Word</span>
+        <span class="popup-type-tag" id="popType">noun</span>
+      </div>
+      <button class="popup-close" onclick="closePopup()">&times;</button>
+    </div>
+    <div class="popup-ipa">
+      <span id="popIpa">/ipa/</span>
+      <button class="btn-audio" onclick="speakCurrentWord()" title="Nghe phát âm">🔊</button>
+    </div>
+    <div class="popup-meaning" id="popMeaning">Nghĩa tiếng Việt</div>
+    <div class="popup-synonyms" id="popSynonym">🔁 <strong>Synonyms:</strong> <span></span></div>
+    <div class="popup-quote" id="popQuote">"Trích dẫn bài đọc..."</div>
+  </div>
 
-          <form id="quizForm">
-            <!-- Part 1: Matching Headings -->
-            <div class="section-divider-title">Section 1: Matching Headings (Paragraphs 1-5)</div>
-            <div id="headingsContainer"></div>
+  <!-- JavaScript Logic -->
+  <script>
+    // 1. Vocabulary Dataset
+    const vocabList = [
+      { word: "herb", type: "noun", ipa: "/hɜːb/", meaning: "thảo dược, cây cỏ dùng làm thuốc", synonym: "medicinal plant, botanical" },
+      { word: "medicinal", type: "adj", ipa: "/məˈdɪsɪnl/", meaning: "có đặc tính chữa bệnh, dùng làm thuốc", synonym: "therapeutic, curative, healing" },
+      { word: "integral", type: "adj", ipa: "/ˈɪntɪɡrəl/", meaning: "thiết yếu, không thể thiếu, quan trọng", synonym: "essential, vital, fundamental, important" },
+      { word: "derive from", type: "verb", ipa: "/dɪˈraɪv frəm/", meaning: "bắt nguồn từ, chiết xuất từ nguồn tự nhiên", synonym: "originate from, extract from, stem from" },
+      { word: "synthetic", type: "adj", ipa: "/sɪnˈθetɪk/", meaning: "tổng hợp nhân tạo (hóa học)", synonym: "artificial, man-made, manufactured" },
+      { word: "purify", type: "verb", ipa: "/ˈpjʊərɪfaɪ/", meaning: "tinh chế, loại bỏ tạp chất", synonym: "cleanse, refine, filter, clarify" },
+      { word: "concentrate", type: "verb", ipa: "/ˈkɒnsntreɪt/", meaning: "cô đặc, làm tăng nồng độ", synonym: "condense, intensify, strengthen" },
+      { word: "administer", type: "verb", ipa: "/ədˈmɪnɪstər/", meaning: "cấp phát thuốc, chia liều cho bệnh nhân", synonym: "dispense, give, apply, prescribe" },
+      { word: "precise", type: "adj", ipa: "/prɪˈsaɪs/", meaning: "chính xác, rõ ràng, tỉ mỉ", synonym: "exact, accurate, specific, meticulous" },
+      { word: "dosage", type: "noun", ipa: "/ˈdəʊsɪdʒ/", meaning: "liều lượng thuốc quy định", synonym: "dose, measure, quantity, portion" },
+      { word: "side-effect", type: "noun", ipa: "/ˈsaɪd ɪfekt/", meaning: "tác dụng phụ không mong muốn của thuốc", synonym: "adverse reaction, secondary effect" },
+      { word: "active chemical", type: "noun", ipa: "/ˈæktɪv ˈkemɪkl/", meaning: "hoạt chất hóa học có hoạt tính dược lý", synonym: "active ingredient, active compound" },
+      { word: "proper", type: "adj", ipa: "/ˈprɒpər/", meaning: "thích hợp, đúng đắn, thích đáng", synonym: "suitable, appropriate, correct, right" },
+      { word: "overdose", type: "noun", ipa: "/ˈəʊvədəʊs/", meaning: "sự dùng quá liều quy định", synonym: "excessive dose, lethal dose" },
+      { word: "false sense of security", type: "idiom", ipa: "/fɔːls sens əv sɪˈkjʊərəti/", meaning: "cảm giác an tâm giả tạo / ảo giác an toàn", synonym: "illusion of safety, unjustified confidence" },
+      { word: "diabetes", type: "noun", ipa: "/ˌdaɪəˈbiːtiːz/", meaning: "bệnh đái tháo đường / tiểu đường", synonym: "metabolic condition" },
+      { word: "dishonest manufacturer", type: "noun", ipa: "/dɪsˈɒnɪst ˌmænjuˈfæktʃərər/", meaning: "nhà sản xuất gian dối, làm ăn bất chính", synonym: "fraudulent producer, unscrupulous maker" }
+    ];
 
-            <!-- Part 2: Summary Completion -->
-            <div class="section-divider-title">Section 2: Summary Completion (Questions 6-10)</div>
-            <p style="font-size: 0.88rem; color: #4b5563; margin-bottom: 16px; font-style: italic;">
-              Complete the summary below by filling <strong>NO MORE THAN TWO WORDS</strong> from the passage in each answer.
-            </p>
-            <div id="summaryContainer"></div>
+    // Populate Vocab Table
+    function renderVocabTable() {
+      const tbody = document.getElementById("vocabTableBody");
+      tbody.innerHTML = vocabList.map(item => `
+        <tr>
+          <td class="word-cell">
+            ${item.word} <span style="font-size:0.75rem; color:#6b7280; font-weight:normal;">(${item.type})</span>
+          </td>
+          <td style="font-family: monospace; color: #4b5563;">
+            ${item.ipa} 
+            <button class="btn-audio" onclick="speakText('${item.word}')" title="Phát âm" style="font-size:0.85rem;">🔊</button>
+          </td>
+          <td>${item.meaning}</td>
+          <td style="font-size: 0.83rem; color: #4b5563;">${item.synonym}</td>
+        </tr>
+      `).join('');
+    }
 
-            <div class="actions-bar">
-              <button type="button" class="btn btn-submit" onclick="gradeQuiz()">✅ Chấm điểm</button>
-              <button type="button" class="btn btn-reset" onclick="resetQuiz()">🔄 Làm lại</button>
-            </div>
-          </form>
-        </div>
-      </section>
+    // 2. Interactive Popup Handler
+    const popup = document.getElementById("vocabPopup");
+    let currentSpeakingWord = "";
 
-    </main>
-  </div>
+    document.querySelectorAll(".vocab-mark").forEach(mark => {
+      mark.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const word = this.getAttribute("data-word");
+        const type = this.getAttribute("data-type");
+        const ipa = this.getAttribute("data-ipa");
+        const meaning = this.getAttribute("data-meaning");
+        const synonym = this.getAttribute("data-synonym");
+        const quote = this.getAttribute("data-quote");
 
-  <!-- Shared Vocabulary Popup Element -->
-  <div id="vocabPopup" class="vocab-popup">
-    <div class="popup-header">
-      <div>
-        <span class="popup-word-title" id="popWord">Word</span>
-        <span class="popup-type-tag" id="popType">noun</span>
-      </div>
-      <button class="popup-close" onclick="closePopup()">&times;</button>
-    </div>
-    <div class="popup-ipa">
-      <span id="popIpa">/ipa/</span>
-      <button class="btn-audio" onclick="speakCurrentWord()" title="Nghe phát âm">🔊</button>
-    </div>
-    <div class="popup-meaning" id="popMeaning">Nghĩa tiếng Việt</div>
-    <div class="popup-synonyms" id="popSynonym">🔁 <strong>Synonyms:</strong> <span></span></div>
-    <div class="popup-quote" id="popQuote">"Trích dẫn bài đọc..."</div>
-  </div>
+        document.getElementById("popWord").innerText = word;
+        document.getElementById("popType").innerText = type;
+        document.getElementById("popIpa").innerText = ipa;
+        document.getElementById("popMeaning").innerText = meaning;
+        document.getElementById("popSynonym").querySelector("span").innerText = synonym;
+        document.getElementById("popQuote").innerText = `"${quote}"`;
+        currentSpeakingWord = word;
 
-  <!-- JavaScript Logic -->
-  <script>
-    // 1. Vocabulary Dataset
-    const vocabList = [
-      { word: "yacht", type: "noun", ipa: "/jɒt/", meaning: "thuyền buồm, du thuyền đua thể thao", synonym: "sailboat, racing vessel" },
-      { word: "pitch dark", type: "noun", ipa: "/ˌpɪtʃ ˈdɑːk/", meaning: "tối đen như mực, tối om", synonym: "pitch-black, absolute darkness" },
-      { word: "drench", type: "verb", ipa: "/drentʃ/", meaning: "làm ướt sũng, ngập trong nước", synonym: "soak, saturate, douse" },
-      { word: "cramped", type: "adj", ipa: "/kræmpt/", meaning: "chật hẹp, tù túng, không đủ không gian", synonym: "confined, restricted, tight" },
-      { word: "afflict", type: "verb", ipa: "/əˈflɪkt/", meaning: "hành hạ, làm khổ sở, gây đau đớn", synonym: "trouble, plague, burden, torment" },
-      { word: "cease", type: "noun", ipa: "/siːs/", meaning: "sự ngừng nghỉ, dứt điểm", synonym: "stopping, pause, halt, end" },
-      { word: "bear little resemblance to", type: "idiom", ipa: "/beər ˈlɪtl rɪˈzembləns tuː/", meaning: "hoàn toàn khác xa, chẳng hề giống với", synonym: "differ greatly from, be unlike" },
-      { word: "unrelenting", type: "adj", ipa: "/ˌʌnrɪˈlentɪŋ/", meaning: "không ngừng nghỉ, liên tục, khốc liệt", synonym: "ceaseless, relentless, persistent" },
-      { word: "limits of endurance", type: "noun", ipa: "/ˈlɪmɪts əv ɪnˈdjʊərəns/", meaning: "giới hạn chịu đựng cực hạn của con người", synonym: "maximum stamina, tolerance limits" },
-      { word: "desolate", type: "adj", ipa: "/ˈdesələt/", meaning: "hoang sơ, vắng lặng, hiu quạnh", synonym: "bleak, barren, deserted, isolated" },
-      { word: "supreme", type: "adj", ipa: "/suːˈpriːm/", meaning: "tối cao, tột bậc, tuyệt đỉnh", synonym: "utmost, ultimate, greatest, peerless" },
-      { word: "amateur volunteer", type: "noun", ipa: "/ˈæmətər ˌvɒlənˈtɪər/", meaning: "tình nguyện viên nghiệp dư / không chuyên", synonym: "non-professional volunteer" },
-      { word: "privilege", type: "noun", ipa: "/ˈprɪvəlɪdʒ/", meaning: "đặc quyền, vinh dự đặc biệt", synonym: "special right, honour, perk" },
-      { word: "pitch yourself against", type: "idiom", ipa: "/pɪtʃ jɔːˈself əˈɡenst/", meaning: "dấn thân đọ sức / cùng nhau đối mặt giông bão", synonym: "confront, compete with, challenge" },
-      { word: "refreshing", type: "adj", ipa: "/rɪˈfreʃɪŋ/", meaning: "mới mẻ, sảng khoái, dễ chịu", synonym: "welcome, invigorating, pleasant" },
-      { word: "anticipate", type: "verb", ipa: "/ænˈtɪsɪpeɪt/", meaning: "lường trước, dự đoán trước", synonym: "foresee, expect, predict" },
-      { word: "appreciate", type: "verb", ipa: "/əˈpriːʃieɪt/", meaning: "thấu hiểu đầy đủ, đánh giá đúng thực tế", synonym: "fully realize, understand, grasp" },
-      { word: "inevitably", type: "adv", ipa: "/ɪnˈevɪtəbli/", meaning: "tất yếu, không thể tránh khỏi", synonym: "unavoidably, necessarily, surely" },
-      { word: "tension", type: "noun", ipa: "/ˈtenʃn/", meaning: "sự căng thẳng, mâu thuẫn âm ỉ", synonym: "strain, friction, conflict, discord" },
-      { word: "strong-willed", type: "adj", ipa: "/ˌstrɒŋ ˈwɪld/", meaning: "ý chí mạnh mẽ, kiên định, quyết đoán", synonym: "determined, resolute, stubborn" },
-      { word: "row", type: "noun", ipa: "/raʊ/", meaning: "cuộc cãi cọ, tranh chấp to tiếng", synonym: "quarrel, squabble, dispute, argument" },
-      { word: "majority vote", type: "noun", ipa: "/məˈdʒɒrəti vəʊt/", meaning: "biểu quyết theo số đông", synonym: "democratic decision" },
-      { word: "personality clash", type: "noun", ipa: "/ˌpɜːsəˈnæləti klæʃ/", meaning: "sự xung đột / bất hòa về tính cách", synonym: "character friction, interpersonal clash" }
-    ];
+        const rect = this.getBoundingClientRect();
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
 
-    // Populate Vocab Table
-    function renderVocabTable() {
-      const tbody = document.getElementById("vocabTableBody");
-      tbody.innerHTML = vocabList.map(item => `
-        <tr>
-          <td class="word-cell">
-            ${item.word} <span style="font-size:0.75rem; color:#6b7280; font-weight:normal;">(${item.type})</span>
-          </td>
-          <td style="font-family: monospace; color: #4b5563;">
-            ${item.ipa} 
-            <button class="btn-audio" onclick="speakText('${item.word}')" title="Phát âm" style="font-size:0.85rem;">🔊</button>
-          </td>
-          <td>${item.meaning}</td>
-          <td style="font-size: 0.83rem; color: #4b5563;">${item.synonym}</td>
-        </tr>
-      `).join('');
-    }
+        popup.style.display = "block";
+        
+        let topPos = rect.bottom + scrollTop + 8;
+        let leftPos = rect.left + scrollLeft;
 
-    // 2. Interactive Popup Handler
-    const popup = document.getElementById("vocabPopup");
-    let currentSpeakingWord = "";
+        if (leftPos + 320 > window.innerWidth) {
+          leftPos = window.innerWidth - 335;
+        }
+        if (leftPos < 10) leftPos = 10;
 
-    document.querySelectorAll(".vocab-mark").forEach(mark => {
-      mark.addEventListener("click", function(e) {
-        e.stopPropagation();
-        const word = this.getAttribute("data-word");
-        const type = this.getAttribute("data-type");
-        const ipa = this.getAttribute("data-ipa");
-        const meaning = this.getAttribute("data-meaning");
-        const synonym = this.getAttribute("data-synonym");
-        const quote = this.getAttribute("data-quote");
+        popup.style.top = `${topPos}px`;
+        popup.style.left = `${leftPos}px`;
+      });
+    });
 
-        document.getElementById("popWord").innerText = word;
-        document.getElementById("popType").innerText = type;
-        document.getElementById("popIpa").innerText = ipa;
-        document.getElementById("popMeaning").innerText = meaning;
-        document.getElementById("popSynonym").querySelector("span").innerText = synonym;
-        document.getElementById("popQuote").innerText = `"${quote}"`;
-        currentSpeakingWord = word;
+    function closePopup() {
+      popup.style.display = "none";
+    }
 
-        const rect = this.getBoundingClientRect();
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+    document.addEventListener("click", function(e) {
+      if (popup.style.display === "block" && !popup.contains(e.target) && !e.target.classList.contains("vocab-mark")) {
+        closePopup();
+      }
+    });
 
-        popup.style.display = "block";
-        
-        let topPos = rect.bottom + scrollTop + 8;
-        let leftPos = rect.left + scrollLeft;
+    function speakCurrentWord() {
+      if (currentSpeakingWord) speakText(currentSpeakingWord);
+    }
 
-        if (leftPos + 320 > window.innerWidth) {
-          leftPos = window.innerWidth - 335;
-        }
-        if (leftPos < 10) leftPos = 10;
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
 
-        popup.style.top = `${topPos}px`;
-        popup.style.left = `${leftPos}px`;
-      });
-    });
+    // 3. Quiz Data & Rendering
+    const questionsData = [
+      {
+        id: 1,
+        question: "1. The word “integral” in the first paragraph is CLOSEST in meaning to ____________.",
+        options: [
+          { key: "A", text: "harmful" },
+          { key: "B", text: "famous" },
+          { key: "C", text: "important" },
+          { key: "D", text: "controversial" }
+        ],
+        correct: "C",
+        evidence: 'Đoạn [1]: "Herbal treatments are, however, still an integral part of Eastern medicine."',
+        explanation: 'Từ "integral" mang nghĩa là thiết yếu, không thể thiếu, quan trọng (= important / essential).'
+      },
+      {
+        id: 2,
+        question: "2. The word “This” in paragraph 3 refers to ____________.",
+        options: [
+          { key: "A", text: "patients taking ineffective herbs instead of drugs" },
+          { key: "B", text: "patients having a sense of security" },
+          { key: "C", text: "the risk of under-and overdose of an herbal treatment" },
+          { key: "D", text: "the patient’s belief that modern drugs are bad for you" }
+        ],
+        correct: "B",
+        evidence: 'Đoạn [3]: "...thus giving the patient a false sense of security. This is particularly harmful when the patient refuses treatment with modern drugs that could be effective."',
+        explanation: 'Đại từ chỉ định "This" ở đầu câu sau thay thế trực tiếp cho cụm "giving the patient a false sense of security" (việc bệnh nhân rơi vào cảm giác an tâm giả tạo).'
+      },
+      {
+        id: 3,
+        question: "3. Which of the following is OPPOSITE in meaning to “proper” in paragraph 3?",
+        options: [
+          { key: "A", text: "suitable" },
+          { key: "B", text: "inappropriate" },
+          { key: "C", text: "preferable" },
+          { key: "D", text: "exact" }
+        ],
+        correct: "B",
+        evidence: 'Đoạn [3]: "...it is very difficult to determine the proper amount of treatment..."',
+        explanation: 'Từ "proper" có nghĩa là thích hợp, đúng chuẩn (suitable). Câu hỏi yêu cầu tìm từ TRÁI NGHĨA (OPPOSITE), do đó chọn "inappropriate" (không thích hợp).'
+      },
+      {
+        id: 4,
+        question: "4. What is the main difference between herbs and drugs according to the passage?",
+        options: [
+          { key: "A", text: "Drugs can cause side-effects, whereas herbs do not." },
+          { key: "B", text: "Drugs are at least partially synthetic, whereas herbs are natural." },
+          { key: "C", text: "Herbs are dangerous when taken in large amounts; drugs are safer." },
+          { key: "D", text: "Herbs can produce a false sense of securities, whereas drugs do not." }
+        ],
+        correct: "B",
+        evidence: 'Đoạn [2]: "The main difference between herbs and drugs is that, while herbs are simply parts of the plant, drugs are specific chemicals in a pure form... Other drugs are entirely synthetic."',
+        explanation: 'Sự khác biệt cốt lõi: thảo dược là các bộ phận tự nhiên của thực vật, còn thuốc tây là hóa chất tinh chế hoặc được tổng hợp nhân tạo (at least partially synthetic).'
+      },
+      {
+        id: 5,
+        question: "5. According to the passage, when are herbs most dangerous?",
+        options: [
+          { key: "A", text: "When not taken under a doctor's supervision." },
+          { key: "B", text: "When the patient refuses modern medicine." },
+          { key: "C", text: "When the dosage is not administered precisely." },
+          { key: "D", text: "When taken in combination with drugs." }
+        ],
+        correct: "D",
+        evidence: 'Đoạn [4]: "In general, herbs are most dangerous when they are taken along with common drugs."',
+        explanation: 'Cụm từ "taken along with common drugs" được paraphrase thành "taken in combination with drugs" (uống chung/kết hợp với thuốc tây).'
+      },
+      {
+        id: 6,
+        question: "6. Which of the following best states the topic of the passage?",
+        options: [
+          { key: "A", text: "Patients are not educated enough to use herbal treatments." },
+          { key: "B", text: "Modern drugs are still a better choice than herbal treatments." },
+          { key: "C", text: "Modern medicine should use herbal treatments more in the future." },
+          { key: "D", text: "Herbal treatment can be helpful, but should be used with care." }
+        ],
+        correct: "D",
+        evidence: 'Tổng thể toàn bài: Bài viết phân tích thảo dược có giá trị truyền thống nhưng thiếu nghiên cứu khoa học, khó định liều và tiềm ẩn tác dụng phụ nguy hiểm.',
+        explanation: 'Chủ đề bao quát và cân bằng nhất là D: Thảo dược có thể hữu ích nhưng cần được dùng thận trọng (helpful, but should be used with care).'
+      },
+      {
+        id: 7,
+        question: "7. In which paragraph does the writer mention the patients who should not take ginger or garlic as herbal treatments?",
+        options: [
+          { key: "A", text: "Paragraph 1" },
+          { key: "B", text: "Paragraph 3" },
+          { key: "C", text: "Paragraph 4" },
+          { key: "D", text: "Paragraph 2" }
+        ],
+        correct: "C",
+        evidence: 'Đoạn [4]: "Garlic and ginger are common elements in food that are also taken as herbal treatments, but they can be dangerous for people with diabetes."',
+        explanation: 'Thông tin về gừng, tỏi và bệnh nhân tiểu đường nằm trực tiếp ở Đoạn 4 của bài đọc.'
+      },
+      {
+        id: 8,
+        question: "8. Which of the following is NOT mentioned in the passage?",
+        options: [
+          { key: "A", text: "Some herbal treatments are not effective in fighting disease." },
+          { key: "B", text: "Modern doctors often do not approve of using herbs." },
+          { key: "C", text: "Herbal treatments can also produce side-effects." },
+          { key: "D", text: "Some manufacturers add drugs to herbs." }
+        ],
+        correct: "B",
+        evidence: 'Đoạn [3] & [4] có đề cập A, C, D; hoàn toàn không có câu nào nói về việc các bác sĩ hiện đại phản đối/không tán thành dùng thảo dược.',
+        explanation: 'Ý B (Modern doctors often do not approve of using herbs) không hề xuất hiện trong bài đọc.'
+      },
+      {
+        id: 9,
+        question: "9. It can be inferred from the passage that ____________.",
+        options: [
+          { key: "A", text: "the drug industry is better regulated than the herb industry." },
+          { key: "B", text: "people who use drugs instead of herbs recover more quickly." },
+          { key: "C", text: "the popularity of herbal treatments will decrease in the future." },
+          { key: "D", text: "the side-effects of drugs are more serious than those of herbs." }
+        ],
+        correct: "A",
+        evidence: 'Đoạn [2] & [3]: Thuốc được tinh chế và định lượng cực kỳ chính xác, trong khi thảo dược thiếu nghiên cứu, hàm lượng không ổn định và có hiện tượng nhà sản xuất gian dối tự ý trộn thuốc.',
+        explanation: 'Từ các dữ kiện trên, có thể suy luận rằng ngành công nghiệp dược phẩm được quản lý, kiểm soát chặt chẽ hơn nhiều so với ngành thảo dược (better regulated).'
+      },
+      {
+        id: 10,
+        question: "10. Where in the following sentence could be added to paragraph 4?\n“Certain herbs have also been known to be harmful for people suffering from asthma.”",
+        options: [
+          { key: "A", text: "[I]" },
+          { key: "B", text: "[II]" },
+          { key: "C", text: "[III]" },
+          { key: "D", text: "[IV]" }
+        ],
+        correct: "C",
+        evidence: 'Đoạn [4]: Đặt sau câu "Garlic and ginger... dangerous for people with diabetes" để tiếp nối mạch liệt kê các nhóm đối tượng bệnh nhân chịu ảnh hưởng xấu từ thảo dược.',
+        explanation: 'Vị trí [III] là nơi đang nêu ví dụ về các đối tượng bệnh nhân gặp nguy hiểm (người bị tiểu đường -> bổ sung người bị hen suyễn/asthma) trước khi chuyển sang ý thảo dược uống chung với thuốc tây.'
+      }
+    ];
 
-    function closePopup() {
-      popup.style.display = "none";
-    }
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = questionsData.map(q => `
+        <div class="question-item" id="q-block-${q.id}">
+          <div class="question-title">${q.question.replace(/\n/g, '<br>')}</div>
+          <div class="question-options">
+            ${q.options.map(opt => `
+              <label class="option-label" id="label-${q.id}-${opt.key}">
+                <input type="radio" name="q${q.id}" value="${opt.key}">
+                <span><strong>${opt.key}.</strong> ${opt.text}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="explanation-box" id="exp-${q.id}">
+            <div class="exp-evidence">🎯 <strong>Dẫn chứng:</strong> ${q.evidence}</div>
+            <div class="exp-text">💡 <strong>Giải thích chi tiết:</strong> ${q.explanation}</div>
+          </div>
+        </div>
+      `).join('');
+    }
 
-    document.addEventListener("click", function(e) {
-      if (popup.style.display === "block" && !popup.contains(e.target) && !e.target.classList.contains("vocab-mark")) {
-        closePopup();
-      }
-    });
+    // 4. Grading Function
+    function gradeQuiz() {
+      let score = 0;
+      const total = questionsData.length;
 
-    function speakCurrentWord() {
-      if (currentSpeakingWord) speakText(currentSpeakingWord);
-    }
+      questionsData.forEach(q => {
+        const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+        const expBox = document.getElementById(`exp-${q.id}`);
+        
+        q.options.forEach(opt => {
+          const lbl = document.getElementById(`label-${q.id}-${opt.key}`);
+          lbl.classList.remove('is-correct', 'is-wrong');
+        });
 
-    function speakText(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'en-GB';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
-      }
-    }
+        const correctLbl = document.getElementById(`label-${q.id}-${q.correct}`);
+        if (correctLbl) correctLbl.classList.add('is-correct');
 
-    // 3. Quiz Data & Rendering
-    const headingsOptions = [
-      { key: "A", text: "A. The consequences of poor performance" },
-      { key: "B", text: "B. An unexpectedly demanding way of life" },
-      { key: "C", text: "C. A solution that seems to work" },
-      { key: "D", text: "D. The terrible consequences of making a mistake" },
-      { key: "E", text: "E. Benefiting from the power of nature" },
-      { key: "F", text: "F. Cooperating to overcome the power of nature" },
-      { key: "G", text: "G. It’s not what people think" },
-      { key: "H", text: "H. No way out if you don’t like it" }
-    ];
+        if (selected) {
+          const userAns = selected.value;
+          if (userAns === q.correct) {
+            score++;
+          } else {
+            const wrongLbl = document.getElementById(`label-${q.id}-${userAns}`);
+            if (wrongLbl) wrongLbl.classList.add('is-wrong');
+          }
+        }
 
-    const headingsData = [
-      {
-        id: 1,
-        title: "Paragraph 1",
-        correct: "G",
-        evidence: 'Đoạn [1]: "...which bears little resemblance to the popular image of sailing – the quick sprint around a lake before returning ashore for a meal and a warm bath."',
-        explanation: 'Đoạn 1 vạch rõ sự tương phản giữa hình ảnh lãng mạn, nhàn hạ mà số đông tưởng tượng về đua thuyền với thực tế khắc nghiệt suốt 11 tháng trên biển => Chọn G (It’s not what people think).'
-      },
-      {
-        id: 2,
-        title: "Paragraph 2",
-        correct: "E",
-        evidence: 'Đoạn [2]: "...and of the supreme satisfaction of arriving somewhere knowing that wind alone has taken you there."',
-        explanation: 'Đoạn 2 mô tả cảm giác mãn nguyện tột đỉnh khi đến đích nhờ hoàn toàn vào sức gió ("wind alone" đại diện cho sức mạnh tự nhiên) => Chọn E (Benefiting from the power of nature).'
-      },
-      {
-        id: 3,
-        title: "Paragraph 3",
-        correct: "F",
-        evidence: 'Đoạn [3]: "“Being able to pitch yourselves as a team against a storm gives you a huge sense of achievement,” she says."',
-        explanation: 'Đoạn 3 nhấn mạnh tinh thần làm việc nhóm và sát cánh bên nhau của các tình nguyện viên để đương đầu vượt qua bão tố ("pitch yourselves as a team against a storm") => Chọn F (Cooperating to overcome the power of nature).'
-      },
-      {
-        id: 4,
-        title: "Paragraph 4",
-        correct: "B",
-        evidence: 'Đoạn [4]: "...the mental stress of long distance racing was not what he had anticipated. “A Grand Prix driver has a few hours of focus... but we have been racing for 11 months. This is something I didn’t really appreciate...”"',
-        explanation: 'Jerry Wallace nhận thấy sự căng thẳng tinh thần kéo dài suốt 11 tháng là điều anh không hề lường trước ("not what he had anticipated" = "unexpectedly") => Chọn B (An unexpectedly demanding way of life).'
-      },
-      {
-        id: 5,
-        title: "Paragraph 5",
-        correct: "C",
-        evidence: 'Đoạn [5]: "On London Light they have done this by having a meeting where problems can be discussed and resolved by majority vote... has never lost any crew early because of a personality clash."',
-        explanation: 'Đoạn 5 đưa ra giải pháp tổ chức họp và biểu quyết theo đa số để giải quyết mâu thuẫn cá nhân, mang lại kết quả tích cực là không mất thành viên nào => Chọn C (A solution that seems to work).'
-      }
-    ];
+        expBox.style.display = "block";
+      });
 
-    const summaryData = [
-      {
-        id: 6,
-        prompt: "The Round-the-world yachting race is a grueling journey that challenges the (6) ________________ of its participants...",
-        answers: ["limits of endurance", "endurance"],
-        evidence: 'Đoạn [2]: "...pushing yourself to the limits of endurance."',
-        explanation: 'Cụm từ "limits of endurance" (hoặc "endurance") thể hiện thử thách tột cùng về sức bền mà các thủy thủ phải đối mặt.'
-      },
-      {
-        id: 7,
-        prompt: "While the captains are professionals, the rest of the crew are (7) ________________ who have paid to join the adventure...",
-        answers: ["amateur volunteers", "volunteers"],
-        evidence: 'Đoạn [3]: "...the crews all consist of amateur volunteers who have actually paid for the privilege..."',
-        explanation: 'Đối tượng tham gia cùng thuyền trưởng là các tình nguyện viên không chuyên ("amateur volunteers").'
-      },
-      {
-        id: 8,
-        prompt: "Despite the physical hardships, sailors find great (8) ________________ in traveling across the vast oceans using only the wind...",
-        answers: ["supreme satisfaction", "satisfaction"],
-        evidence: 'Đoạn [2]: "...and of the supreme satisfaction of arriving somewhere knowing that wind alone has taken you there."',
-        explanation: 'Danh từ chỉ cảm giác mãn nguyện/hài lòng lớn lao của các thủy thủ khi chinh phục biển cả bằng sức gió là "(supreme) satisfaction".'
-      },
-      {
-        id: 9,
-        prompt: "However, life on board can lead to (9) ________________ between team members due to different personalities...",
-        answers: ["tensions", "personality clash", "personality clashes", "tension", "arguments", "rows"],
-        evidence: 'Đoạn [5]: "Inevitably, there are tensions." / "...because of a personality clash."',
-        explanation: 'Sự khác biệt về tính cách giữa các thành viên dẫn đến "tensions" (những căng thẳng) hoặc "personality clash" (xung đột cá nhân).'
-      },
-      {
-        id: 10,
-        prompt: "To prevent these from ruining the trip, the crew of London Light holds meetings to solve problems by (10) ________________...",
-        answers: ["majority vote"],
-        evidence: 'Đoạn [5]: "...where problems can be discussed and resolved by majority vote."',
-        explanation: 'Tàu London Light giải quyết mâu thuẫn bằng hình thức biểu quyết theo đa số ("majority vote").'
-      }
-    ];
+      const scoreDisplay = document.getElementById("scoreDisplay");
+      scoreDisplay.innerText = `${score} / ${total}`;
+      scoreDisplay.style.color = score >= 8 ? "#4ade80" : score >= 5 ? "#fbbf24" : "#f87171";
+    }
 
-    function renderQuestions() {
-      const headingsContainer = document.getElementById("headingsContainer");
-      headingsContainer.innerHTML = headingsData.map(q => `
-        <div class="question-item" id="q-block-${q.id}">
-          <div class="question-title">Question ${q.id}: ${q.title}</div>
-          <select class="select-heading" id="input-${q.id}">
-            <option value="">-- Chọn Heading tương ứng --</option>
-            ${headingsOptions.map(opt => `<option value="${opt.key}">${opt.text}</option>`).join('')}
-          </select>
-          <div class="explanation-box" id="exp-${q.id}">
-            <div class="exp-evidence">🎯 <strong>Dẫn chứng:</strong> ${q.evidence}</div>
-            <div class="exp-text">💡 <strong>Giải thích chi tiết:</strong> ${q.explanation}</div>
-          </div>
-        </div>
-      `).join('');
+    // 5. Reset Function
+    function resetQuiz() {
+      document.getElementById("quizForm").reset();
+      
+      questionsData.forEach(q => {
+        q.options.forEach(opt => {
+          const lbl = document.getElementById(`label-${q.id}-${opt.key}`);
+          lbl.classList.remove('is-correct', 'is-wrong');
+        });
+        const expBox = document.getElementById(`exp-${q.id}`);
+        expBox.style.display = "none";
+      });
 
-      const summaryContainer = document.getElementById("summaryContainer");
-      summaryContainer.innerHTML = summaryData.map(q => `
-        <div class="question-item" id="q-block-${q.id}">
-          <div class="question-title">Question ${q.id}</div>
-          <p style="font-size: 0.92rem; color: #374151; margin-bottom: 8px;">${q.prompt}</p>
-          <input type="text" class="fill-input" id="input-${q.id}" placeholder="Điền từ cần điền (tối đa 2 từ)..." autocomplete="off">
-          <div class="explanation-box" id="exp-${q.id}">
-            <div class="exp-evidence">🎯 <strong>Dẫn chứng:</strong> ${q.evidence}</div>
-            <div class="exp-text">💡 <strong>Giải thích chi tiết:</strong> ${q.explanation}</div>
-          </div>
-        </div>
-      `).join('');
-    }
+      const scoreDisplay = document.getElementById("scoreDisplay");
+      scoreDisplay.innerText = `0 / ${questionsData.length}`;
+      scoreDisplay.style.color = "#fbbf24";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    // 4. Grading Function
-    function gradeQuiz() {
-      let score = 0;
-      const total = headingsData.length + summaryData.length;
-
-      headingsData.forEach(q => {
-        const inputElem = document.getElementById(`input-${q.id}`);
-        const expBox = document.getElementById(`exp-${q.id}`);
-        const userChoice = inputElem.value;
-
-        inputElem.classList.remove('is-correct', 'is-wrong');
-
-        if (userChoice === q.correct) {
-          score++;
-          inputElem.classList.add('is-correct');
-        } else {
-          inputElem.classList.add('is-wrong');
-        }
-        expBox.style.display = "block";
-      });
-
-      summaryData.forEach(q => {
-        const inputElem = document.getElementById(`input-${q.id}`);
-        const expBox = document.getElementById(`exp-${q.id}`);
-        const userVal = inputElem.value.trim().toLowerCase().replace(/\s+/g, ' ');
-
-        inputElem.classList.remove('is-correct', 'is-wrong');
-
-        const isMatch = q.answers.some(ans => ans.toLowerCase() === userVal);
-
-        if (isMatch) {
-          score++;
-          inputElem.classList.add('is-correct');
-        } else {
-          inputElem.classList.add('is-wrong');
-        }
-        expBox.style.display = "block";
-      });
-
-      const scoreDisplay = document.getElementById("scoreDisplay");
-      scoreDisplay.innerText = `${score} / ${total}`;
-      scoreDisplay.style.color = score >= 8 ? "#4ade80" : score >= 5 ? "#fbbf24" : "#f87171";
-    }
-
-    // 5. Reset Function
-    function resetQuiz() {
-      document.getElementById("quizForm").reset();
-      
-      for (let i = 1; i <= 10; i++) {
-        const inputElem = document.getElementById(`input-${i}`);
-        const expBox = document.getElementById(`exp-${i}`);
-        if (inputElem) inputElem.classList.remove('is-correct', 'is-wrong');
-        if (expBox) expBox.style.display = "none";
-      }
-
-      const scoreDisplay = document.getElementById("scoreDisplay");
-      scoreDisplay.innerText = `0 / 10`;
-      scoreDisplay.style.color = "#fbbf24";
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Initialize components on load
-    window.addEventListener('DOMContentLoaded', () => {
-      renderVocabTable();
-      renderQuestions();
-    });
-  </script>
+    // Initialize components on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocabTable();
+      renderQuestions();
+    });
+  </script>
 </body>
 </html>
